@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: ./frontend
+      args:
+        GO_API_URL: ${GO_API_URL:?Set GO_API_URL to the deployed API URL}
+    restart: unless-stopped
+    environment:
+      GO_API_URL: ${GO_API_URL:?Set GO_API_URL to the deployed API URL}
+      NODE_ENV: production
+    ports:
+      - "${APP_PORT:-3000}:3000"

@@ -1,0 +1,83 @@
+/* DNP PLTGU Tambak Lorok: Warranty Claim Notification Form (dnp.js). Memakai kelas umum dari ncrh.css (nh-paper, nh-gal, nh-stamp, nh-form, dst.). */
+#view-dnp .btn,#view-dnp .field,#dp-root .btn,#dp-root .field{min-height:44px}
+#dp-root textarea.field{min-height:96px;resize:vertical}
+#dp-root .drawer{width:min(1080px,100%)}
+#dp-root .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dp-exp{align-items:center}
+.dp-ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);min-height:44px}
+/* Kop: logo PLN kiri, judul bergaris bawah di tengah, logo konsorsium (GE, HK, Marubeni) kanan */
+.nh-paper.wc{font-family:var(--f-body);gap:12px}
+.wc-kop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.wc-kop .lg img{display:block;max-width:100%;object-fit:contain}
+.wc-kop .lg:first-child img{height:48px}
+.wc-kop .lg.ks{justify-self:end}
+.wc-kop .lg.ks img{height:68px}
+.wc-kop .mid{display:grid;gap:14px;text-align:center;font-weight:700;font-size:16px}
+.wc-kop .mid .b{font-size:17px}
+.wc-kop.box{border:1.5px solid #333;gap:0;grid-template-columns:30% minmax(0,1fr) 27%}
+.wc-kop.box>div{padding:8px;display:grid;place-items:center;min-height:72px}
+.wc-kop.box>div+div{border-left:1.5px solid #333}
+.wc-kop.box .mid{gap:0;padding:0;align-content:stretch}
+.wc-kop.box .mid b{display:grid;place-items:center;padding:8px;font-size:15px}
+.wc-kop.box .mid b+b{border-top:1.5px solid #333}
+.wc-kop.box .lg.ks{justify-self:stretch}
+.wc-kop.box .lg img{height:48px}
+/* Tabel formulir */
+.wc-tb{border:1.5px solid #333;font-size:14.5px}
+.wc-title{text-align:center;padding:8px 10px;border-bottom:1.5px solid #333;font-size:16px;line-height:1.35}
+.wc-title b{display:block;font-size:19px;margin-top:2px}
+.wc-r{display:grid;grid-template-columns:22% minmax(0,1fr)}
+.wc-r.c3{grid-template-columns:22% minmax(0,1fr) 31%}
+.wc-r.c2{grid-template-columns:22% minmax(0,1fr) minmax(0,1fr)}
+.wc-r+.wc-r{border-top:1.5px solid #333}
+.wc-r>div{padding:7px 10px;min-width:0}
+.wc-r>div+div{border-left:1.5px solid #333}
+.wc-r .l small,.wc-r .sub small{display:block;font-style:italic;font-size:11px}
+.wc-r .sub{display:block}
+.wc-r .hint{display:block;font-style:italic;font-size:11px;color:#444}
+.wc-tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.wc-tx.empty{color:#8a9a9e;font-style:italic;font-family:var(--f-body);font-size:13px}
+.wc-kv span{color:#222}
+.wc-cks{display:grid;gap:4px;align-content:start}
+.wc-cks.row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.wc-disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.wc-ck{display:flex;gap:8px;align-items:flex-start}
+.wc-ck.on span{font-weight:700}
+.wc-bx{display:inline-grid;place-items:center;width:15px;height:15px;border:1.3px solid #333;font-size:12px;line-height:1;flex:none;margin-top:2px;font-family:var(--f-body)}
+/* Tanda tangan di dalam baris */
+.wc-sg{display:grid;gap:4px;justify-items:start;margin-top:4px}
+.wc-sg .nh-stamp{margin:2px 0 4px 6px}
+.wc-sg .nm{font-weight:700;border-bottom:1px dotted #333;min-width:60%;padding:0 4px}
+.wc-sg .nm.empty{color:#8a9a9e;font-weight:400;font-style:italic;font-family:var(--f-body);font-size:13px}
+.wc-sg .dt{font-size:13px}
+.wc-sg form{display:grid;gap:6px;width:100%;font-family:var(--f-body)}
+.wc-sg form label.ck{display:flex;gap:8px;align-items:center;font-size:13px;min-height:36px}
+.wc-sg .btn{font-family:var(--f-body)}
+.wc-r .nh-gal{padding:10px 0 4px}
+.wc-r .pl-up{font-family:var(--f-body)}
+/* Attachment Photo */
+.wc-info{display:grid;grid-template-columns:180px minmax(0,1fr);gap:2px 8px;font-size:15px}
+.wc-h{margin:6px 0 0;font-size:15px;border-bottom:1.5px solid #333;padding-bottom:3px}
+@media (max-width:760px){
+  .wc-kop{grid-template-columns:1fr 1fr}
+  .wc-kop .mid{grid-column:1/-1;grid-row:2}
+  .wc-kop.box{grid-template-columns:1fr 1fr}
+  .wc-kop.box>.mid{border-left:0;border-top:1.5px solid #333}
+  .wc-r,.wc-r.c3,.wc-r.c2{grid-template-columns:1fr}
+  .wc-r>div+div{border-left:0;border-top:1px dashed #999}
+  .wc-r .l{background:#f3f6f7;font-weight:700}
+  .wc-disc{grid-template-columns:1fr}
+  .wc-info{grid-template-columns:1fr}
+}
+/* Tombol, isian, dan unggahan di dalam formulir tetap memakai huruf dashboard */
+.nh-paper.wc .btn,.nh-paper.wc .field,.nh-paper.wc .pl-up,.nh-paper.wc .pl-hint,.nh-paper.wc .nh-none,.nh-paper.wc .nh-note,.nh-paper.wc .pl-pdf{font-family:var(--f-body)}
+/* Preview di layar disamakan dengan proporsi export PDF:
+   kop formulir: logo konsorsium setinggi kop, logo PLN 38/52 tingginya dan sedikit turun dari atas (rata atas, bukan tengah);
+   kop Attachment Photo (tinggi 72px = 52pt di PDF): logo PLN 36/52, logo konsorsium 44/52 dari tinggi kotak. */
+.wc-kop{align-items:start}
+.wc-kop .mid{align-self:center}
+.wc-kop .lg:first-child img{height:62px;margin-top:6px}
+.wc-kop.box{align-items:stretch}
+.wc-kop.box>div{padding:0 8px;height:72px}
+.wc-kop.box .lg:first-child img{height:50px;margin-top:0}
+.wc-kop.box .lg.ks img{height:61px}

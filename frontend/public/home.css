@@ -1,0 +1,35 @@
+/* Beranda dan baris menu atas: tombol Beranda + nama dashboard aktif. Footer hak cipta sama dengan halaman login. */
+.tabs .navbar{display:flex;align-items:center;gap:4px;min-height:54px}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:#115E6E;font-weight:600;cursor:pointer;white-space:nowrap}
+.home:hover{border-color:var(--accent);background:#E8F6FA}
+.home.on{background:#E8F6FA;border-color:var(--p-teal);box-shadow:inset 0 -3px 0 var(--p-teal)}
+.home:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home svg{width:18px;height:18px;flex:none}
+.nav-sep{width:1px;height:26px;background:var(--p-grey);margin:0 10px}
+.nav-cur{font-family:var(--f-display);font-weight:700;font-size:16px;color:#115E6E;white-space:nowrap}
+.welcome h2{font-size:22px;font-weight:800;color:#115E6E}
+.welcome p{margin:4px 0 0;color:var(--ink-2)}
+.home-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1240px){.home-mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-mod{display:flex;flex-direction:column;gap:14px;padding:22px;text-align:left;border-top:4px solid var(--p-deep);cursor:pointer;font:inherit;color:inherit}
+.home-mod:hover{border-color:var(--accent);border-top-color:var(--p-deep);box-shadow:0 6px 20px rgba(17,94,110,.10)}
+.home-mod:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home-mod-t{font-family:var(--f-display);font-size:20px;font-weight:800;color:#115E6E}
+.home-mod-d{color:var(--ink-2);font-size:13.5px}
+.home-mod-n{color:var(--ink-2);font-size:13px;display:flex;align-items:baseline;gap:8px}
+.home-mod-n b{font-family:var(--f-display);font-size:36px;font-weight:800;color:var(--brand);line-height:1;font-variant-numeric:tabular-nums}
+.home-track{height:10px;background:var(--track);border-radius:3px;display:flex;overflow:hidden}
+.home-track span{height:100%}
+.home-mod-s{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.home-mod-s b{color:var(--ink);font-weight:600}
+.home-go{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--brand);color:#FFFFFF;font-weight:600}
+.home-mod:hover .home-go{filter:brightness(1.1)}
+.home-admin{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.home-admin .btn{min-height:44px}
+/* Footer selalu di dasar layar walau isi halaman pendek (mis. Beranda): body jadi kolom flex, main mengisi sisa tinggi */
+body{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body>main{flex:1 0 auto}
+.site-foot{flex:none;border-top:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13px;text-align:center}
+.site-foot .wrap{padding-block:16px max(16px,env(safe-area-inset-bottom,0px))}
+@media (max-width:1000px){.home-mods{grid-template-columns:1fr}}
+@media (max-width:640px){.home .lbl{display:none}.home{padding:0 12px}}

@@ -1,0 +1,149 @@
+/* NCR format PLTM Harjosari: tampilan mengikuti dokumen asli (kop dengan dua logo, tabel berjudul biru muda, kolom tanda tangan). */
+.nh-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+table.nh-list{min-width:1060px}
+.nh-list td{vertical-align:top}
+.nh-list .nh-no{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.nh-list .nh-t{max-width:360px}
+.nh-list .nh-t b{display:block;font-weight:600;color:var(--ink)}
+.nh-list .nh-t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-2);font-size:13px}
+.nh-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.nh-chk i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.nh-chk.ok i{background:var(--st-c)}
+.nh-ap{display:flex;gap:4px;flex-wrap:wrap}
+.nh-ap span{font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.nh-ap span.ok{border-color:#B3261E;color:#B3261E}
+.nh-actions{display:flex;gap:8px;flex-wrap:wrap}
+#view-nh .btn,#view-nh .field,#nh-root .btn,#nh-root .field{min-height:44px}
+#nh-root textarea.field{min-height:96px;resize:vertical}
+
+/* Drawer lebar untuk menampilkan dokumen */
+#nh-root .drawer{width:min(1080px,100%)}
+.nh-paper{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px;max-width:900px;width:100%;margin:0 auto;display:grid;gap:14px;color:#111}
+/* Kolom logo selebar logonya: logo memanjang (PLN Indonesia Power) tetap penuh atas-bawah */
+/* Tinggi kop tetap; logo setinggi kop (dikurangi padding) dengan rasio asli, jadi logo tegak (Indra Karya) dan memanjang (PLN) sama-sama penuh atas-bawah */
+/* Tinggi kop mengikuti teks di kolom tengah. Kolom logo lebarnya tetap per logo, dan logo mengisi kolom itu
+   (setinggi kop bila muat) tanpa mengubah rasio aslinya. */
+.nh-kop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border:1.5px solid #333}
+.nh-kop>div{display:grid;place-items:center;padding:6px;min-width:0}
+.nh-kop>.lg{position:relative;min-height:84px}
+.nh-kop>.lg-ik{width:112px}
+.nh-kop>.lg-ip{width:220px}
+/* PLN Indonesia Power: setinggi 50% kop di halaman NCR dan Response NCR, di tengah kolom */
+.nh-kop.r2>.lg-ip{width:272px}
+.nh-kop.r3>.lg-ip{width:272px}
+.nh-kop>.lg-ip img{top:25%;bottom:25%;height:50%}
+/* Response NCR: lebih besar, 63% tinggi kop */
+.nh-kop.r2>.lg-ip img{top:18.5%;bottom:18.5%;height:63%}
+.nh-kop>.lg-hk{width:150px}
+.nh-kop>div+div{border-left:1.5px solid #333}
+.nh-kop>.lg img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
+.nh-kop .mid{padding:0;display:grid;grid-template-rows:repeat(var(--r,3),auto);place-items:stretch}
+.nh-kop .mid div{display:grid;place-items:center;text-align:center;padding:7px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+.nh-kop .mid div+div{border-top:1.5px solid #333}
+.nh-kop .mid .sm{font-weight:500;font-size:13.5px}
+.nh-tb{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #333;border-bottom:0}
+.nh-tb>.c{border-bottom:1.5px solid #333;min-width:0}
+.nh-tb>.c:nth-child(odd):not(.full){border-right:1.5px solid #333}
+.nh-tb>.full{grid-column:1/-1}
+.nh-tb h4{margin:0;background:#DCEEF5;border-bottom:1.5px solid #333;font-size:14px;font-weight:700;padding:5px 10px}
+.nh-tb .v{padding:8px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:36px}
+.nh-tb .v .nh-li{display:grid;grid-template-columns:22px 1fr;white-space:normal}
+.nh-tb .v .nh-li+.nh-li,.nh-tb .v .nh-lp+.nh-li{margin-top:2px}
+.nh-tb .v .nh-lp{white-space:normal}
+.nh-tb .v.empty{color:#8a9a9e;font-style:italic}
+.nh-tl{display:grid;gap:6px;padding:10px 14px;font-size:14px}
+.nh-tl span{display:flex;gap:8px;align-items:center}
+.nh-tl b{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid #333;font-size:12px;line-height:1;flex:none}
+.nh-rencana{display:grid;gap:10px;padding:10px 14px;font-size:14px}
+.nh-rencana b{font-weight:500}
+/* Galeri gambar seperti di dokumen: foto di atas, keterangan di bawah */
+.nh-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:12px}
+.nh-gal figure{margin:0;display:grid;gap:6px;align-content:start;position:relative;min-width:0}
+.nh-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #999;display:block;background:#eef3f4;cursor:zoom-in}
+.nh-gal figcaption{text-align:center;font-size:12.5px;overflow-wrap:anywhere}
+.nh-gal .pl-pdf{min-height:72px}
+.nh-gal .rm{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 8px;background:rgba(12,61,71,.88);color:#fff;border:0;border-radius:4px;min-height:32px;cursor:pointer}
+.nh-gal .cap{display:flex;gap:6px}
+.nh-gal .cap .field{min-height:36px;font-size:12.5px;padding:4px 8px;flex:1;min-width:0}
+.nh-gal .cap .btn{min-height:36px;padding:0 10px;font-size:12.5px}
+.nh-none{padding:12px;color:#8a9a9e;font-style:italic;font-size:13px}
+/* Kolom tanda tangan */
+.nh-sign{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));border:1.5px solid #333}
+.nh-sign>div{padding:10px 10px 12px;display:grid;gap:4px;justify-items:center;text-align:center;align-content:start;min-width:0}
+.nh-sign>div+div{border-left:1.5px solid #333}
+.nh-sign .r{font-size:13.5px}
+.nh-sign .co{font-weight:700;font-size:14px}
+.nh-sign .slot{height:92px;display:grid;place-items:center;width:100%}
+.nh-sign .nm{font-weight:600;border-bottom:1px dotted #333;min-width:60%;padding:0 6px;min-height:22px}
+.nh-sign .nm.empty{color:#8a9a9e;font-weight:400;font-style:italic}
+.nh-sign form{display:grid;gap:6px;width:100%;margin-top:6px;justify-items:stretch;text-align:left}
+.nh-sign form label.ck{display:flex;gap:8px;align-items:center;font-size:13px;min-height:36px}
+.nh-sign form .field{min-height:40px}
+.nh-sign form .btn{min-height:40px}
+/* Stempel APPROVED */
+.nh-stamp{display:inline-grid;justify-items:center;gap:1px;border:3px double #B3261E;color:#B3261E;border-radius:6px;padding:4px 12px;transform:rotate(-7deg);font-family:var(--f-display);letter-spacing:.12em;background:rgba(255,255,255,.6)}
+.nh-stamp b{font-size:19px;font-weight:800;line-height:1.1}
+.nh-stamp small{font-size:10.5px;letter-spacing:.04em;font-family:var(--f-body);font-weight:600}
+/* Form edit */
+.nh-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.nh-form .span2{grid-column:1/-1}
+.nh-form label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.nh-form .tlbox{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--ink);font-weight:500}
+.nh-form .tlbox label{display:flex;gap:6px;align-items:center;min-height:40px}
+.nh-form .hint{font-size:12px;color:var(--ink-2);font-weight:400}
+.nh-sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px}
+.nh-sec h3{margin:0;font-size:15px;color:var(--brand)}
+.nh-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.nh-bar .grow{flex:1;min-width:200px}
+.nh-note{font-size:13px;color:var(--ink-2);margin:0}
+.nh-warn{font-size:13px;margin:0;padding:8px 12px;border-left:3px solid var(--p-volt);background:var(--surface-2)}
+.nh-log{display:grid;gap:8px}
+.nh-log div{font-size:13px;border-left:3px solid var(--p-teal);padding:2px 0 2px 10px}
+.nh-log small{display:block;color:var(--ink-2)}
+.nh-closing{display:grid;gap:8px}
+.nh-closing .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nh-closing .row .pl-pdf{flex:1;min-width:220px}
+.nh-zoom{position:fixed;inset:0;background:rgba(5,25,30,.86);z-index:30;display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.nh-zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.nh-prog{font-size:13px;color:var(--ink-2)}
+@media (max-width:760px){
+  .nh-paper{padding:10px}
+  /* HP: kedua logo di baris atas, judul kop di bawahnya selebar penuh */
+  .nh-kop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nh-kop>.lg,.nh-kop.r2>.lg-ip,.nh-kop.r3>.lg-ip{width:auto;min-height:64px}
+  .nh-kop>div{padding:6px}
+  .nh-kop>div:last-child{grid-column:2;grid-row:1;border-left:1.5px solid #333}
+  .nh-kop>.mid{grid-column:1/-1;grid-row:2;border-left:0;border-top:1.5px solid #333}
+  .nh-kop .mid div{font-size:12.5px;padding:6px;white-space:normal}
+  .nh-kop .mid .sm{font-size:11.5px}
+  .nh-tb{grid-template-columns:1fr}
+  .nh-tb>.c:nth-child(odd):not(.full){border-right:0}
+  .nh-gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nh-sign{grid-template-columns:1fr}
+  .nh-sign>div+div{border-left:0;border-top:1.5px solid #333}
+  .nh-form{grid-template-columns:1fr}
+  .nh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Teks khusus pembaca layar */
+#nh-root .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ----- Format dokumen PLTGU Tambak Lorok (ncr-tlk.js) ----- */
+/* Kop tanpa kotak seperti formulir asli: logo kiri-kanan, judul di tengah, garis di bawah */
+.nh-kop.flat{border:0;border-bottom:1.5px solid #333}
+.nh-kop.flat>div+div{border-left:0}
+.nh-kop.flat .mid div+div{border-top:0}
+.nh-kop.flat .mid div{padding:2px 10px}
+.nh-kop.flat .mid div:first-child{font-size:16px;padding-top:8px}
+.nh-kop.flat .mid div:last-child{padding-bottom:8px}
+.nh-tb.tl h4{background:transparent;color:#1f6fb5;border-bottom:0;padding-bottom:2px}
+.nh-tb.tl h4 i{font-weight:500;font-size:12.5px}
+.nh-tb .tl-sec h4{background:#eef5fb;border-bottom:1.5px solid #333}
+.nh-tb .tl-sub{font-style:italic;color:#555;font-size:13px;margin-bottom:4px}
+.nh-tb .tl-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nh-tb .tl-3>div+div{border-left:1.5px solid #333}
+.nh-tb .tl-yn{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 10px;font-size:14px}
+.nh-tb .tl-yn span{display:flex;gap:6px;align-items:center}
+.nh-tb .tl-yn b{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid #333;font-size:12px;line-height:1}
+.nh-sign.tl-sign{border:0}
+.nh-sign.tl-sign>div+div{border-left:1px dashed #999}
+.nh-sign .jb{font-size:12.5px;color:#444}
+@media (max-width:760px){.nh-tb .tl-3{grid-template-columns:1fr}.nh-tb .tl-3>div+div{border-left:0;border-top:1.5px solid #333}.nh-sign.tl-sign>div+div{border-left:0;border-top:1px dashed #999}}

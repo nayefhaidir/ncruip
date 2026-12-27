@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk · Sistem Monitoring Evaluasi Konstruksi</title>
+<link rel="preload" as="image" href="/login-assets/pembangkit.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--deep:#115E6E;--teal:#14A0B8;--mist:#E8F6FA;--volt:#F0E630;--line:#D9D9D9;--ink:#0C3D47;--ink-2:#4E7780;--bad:#8A1F11;--surface:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif}
+/* Satu layar penuh tanpa scroll halaman: tinggi = tinggi layar, jarak vertikal ikut tinggi layar (vh) */
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(400px,1fr);height:100vh;height:100dvh}
+.visual{position:relative;margin:0;background:var(--mist);overflow:hidden}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
+/* Kolom form di tengah panel kanan, jadi tidak ada ruang kosong menumpuk di sisi kanan */
+.side{display:flex;justify-content:center;min-width:0;overflow-y:auto;padding:clamp(16px,3.5vh,36px) clamp(24px,4vw,56px)}
+.inner{width:100%;max-width:clamp(400px,26vw,460px);display:flex;flex-direction:column;min-height:100%}
+.brand{display:flex;align-items:center;gap:16px;padding-bottom:clamp(8px,1.6vh,14px);border-bottom:3px solid var(--volt);align-self:flex-start}
+.brand img{height:clamp(34px,5vh,44px);width:auto;display:block}
+.brand span{font-size:13px;color:var(--ink-2);line-height:1.35;border-left:1px solid var(--line);padding-left:16px}
+main{flex:1;display:flex;align-items:center;padding:clamp(12px,3vh,32px) 0}
+form{width:100%}
+h1{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(24px,3.4vh,30px);line-height:1.12;letter-spacing:-.01em;margin:0 0 10px;color:var(--deep);text-wrap:balance}
+.lead{margin:0 0 clamp(18px,3.2vh,30px);color:var(--ink-2);font-size:15px;max-width:36ch;text-wrap:pretty}
+fieldset{border:0;margin:0 0 clamp(10px,2vh,18px);padding:0;min-width:0}
+legend{font-size:13px;font-weight:600;color:var(--ink-2);padding:0;margin-bottom:4px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{position:relative;flex:1;margin:0;cursor:pointer}
+.tab input{position:absolute;opacity:0;width:1px;height:1px}
+.tab span{display:block;text-align:center;padding:12px 8px 10px;font-weight:600;font-size:15px;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab:hover span{color:var(--deep)}
+.tab input:checked+span{color:var(--deep);border-bottom-color:var(--deep)}
+.tab input:focus-visible+span{outline:2px solid var(--teal);outline-offset:-2px}
+/* Pesan kesalahan hanya memakan ruang saat ada isinya */
+.msg{margin:0;font-size:14px;font-weight:600;color:var(--bad)}
+.msg:not(:empty){margin:0 0 10px}
+.field{display:grid;gap:5px;margin:0 0 clamp(10px,1.9vh,16px);font-size:14px;font-weight:600;color:var(--ink)}
+input[type=text],input[type=password]{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;width:100%}
+input[type=text]:hover,input[type=password]:hover{border-color:var(--teal)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pw{position:relative}
+.pw input{padding-right:104px}
+.show{position:absolute;right:6px;top:6px;bottom:6px;min-width:44px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--deep);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.show:hover{background:var(--mist)}
+.row{margin:-2px 0 clamp(12px,2.2vh,20px);font-size:14px}
+.hint{color:var(--ink-2)}
+.submit{font:inherit;font-size:16px;font-weight:600;width:100%;min-height:50px;border:1px solid var(--deep);background:var(--deep);color:#fff;border-radius:6px;cursor:pointer}
+.submit:hover{filter:brightness(1.12)}
+.submit:active{filter:brightness(.92)}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+.admin{margin:clamp(8px,1.6vh,14px) 0 0;font-size:14px;color:var(--ink-2);text-align:center}
+.admin label{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;position:relative}
+.admin input{position:absolute;opacity:0;width:1px;height:1px}
+.admin label span{color:var(--deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.admin label input:checked+span{text-decoration:none;border-bottom:3px solid var(--deep)}
+.admin input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+/* Bantuan password (lupa / ganti) satu baris tepat di bawah kolom password */
+.pwrow{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-top:-8px}
+.link{font:inherit;font-size:14px;font-weight:600;color:var(--deep);background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link:hover{text-decoration-thickness:2px}
+.msg.ok{color:var(--deep)}
+.note{font-weight:400;color:var(--ink-2)}
+footer{font-size:13px;color:var(--ink-2);text-align:center}
+@media (min-width:861px){body{overflow:hidden}}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;grid-template-rows:200px auto;height:auto;min-height:100dvh}
+  .visual img{object-position:22% 45%}
+  .side{padding:20px 16px 24px;overflow:visible}
+  .inner{max-width:none}
+  .brand img{height:36px}
+  main{padding:28px 0}
+  h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<figure class="visual"><img src="/login-assets/pembangkit.webp" width="2000" height="1333" fetchpriority="high" decoding="async" alt="Petugas berhelm merah memantau jalur pipa dan menara pendingin di area pembangkit"></figure>
+<div class="side">
+<div class="inner">
+<header class="brand"><img src="/login-assets/logo.png" width="640" height="148" alt="PLN Indonesia Power"><span>Unit Induk Proyek</span></header>
+<main>
+<form id="f" novalidate>
+<h1>Sistem Monitoring Evaluasi Konstruksi</h1>
+<p class="lead">Masuk untuk memperbarui komentar, progres, dan status pekerjaan.</p>
+<fieldset>
+<legend>Masuk sebagai</legend>
+<div class="tabs">
+<label class="tab"><input type="radio" name="role" value="owner" checked><span>Owner/Engineer</span></label>
+<label class="tab"><input type="radio" name="role" value="epc"><span>EPC Contractor</span></label>
+</div>
+</fieldset>
+<p class="msg" id="msg" role="alert"></p>
+<label class="field">Username<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<div class="field"><label for="pw">Password</label><div class="pw"><input type="password" id="pw" name="password" autocomplete="current-password" required><button class="show" type="button" id="show" aria-pressed="false" aria-controls="pw">Lihat</button></div></div>
+<p class="row pwrow"><span class="hint">Lupa password? Hubungi admin.</span><button class="link" type="button" id="to-cp">Ganti password</button></p>
+<button class="submit" type="submit" id="go">Masuk sebagai Owner/Engineer</button>
+<p class="admin"><span class="hint">Pengelola akun?</span> <label><input type="radio" name="role" value="admin"><span>Masuk sebagai Admin</span></label></p>
+</form>
+<form id="cp" novalidate hidden>
+<h1>Ganti password</h1>
+<p class="lead">Untuk semua peran. Masukkan password lama, lalu password baru dua kali.</p>
+<p class="msg" id="cp-msg" role="alert"></p>
+<label class="field">Username<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<div class="field"><label for="cp-old">Password lama</label><div class="pw"><input type="password" id="cp-old" name="oldPassword" autocomplete="current-password" required><button class="show" type="button" aria-pressed="false" aria-controls="cp-old">Lihat</button></div></div>
+<div class="field"><label for="cp-new">Password baru <span class="note">(minimal 8 karakter)</span></label><div class="pw"><input type="password" id="cp-new" name="newPassword" autocomplete="new-password" minlength="8" required><button class="show" type="button" aria-pressed="false" aria-controls="cp-new">Lihat</button></div></div>
+<div class="field"><label for="cp-new2">Ulangi password baru</label><div class="pw"><input type="password" id="cp-new2" name="newPassword2" autocomplete="new-password" required><button class="show" type="button" aria-pressed="false" aria-controls="cp-new2">Lihat</button></div></div>
+<p class="row"><span class="hint">Lupa password lama? Hubungi admin.</span></p>
+<button class="submit" type="submit" id="cp-go">Simpan password baru</button>
+<p class="admin"><button class="link" type="button" id="to-login">Kembali ke halaman masuk</button></p>
+</form>
+</main>
+<footer>© 2026 PLN Indonesia Power Unit Induk Proyek</footer>
+</div>
+</div>
+</div>
+<script>
+var f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('go');
+var LABEL={owner:'Owner/Engineer',epc:'EPC Contractor',admin:'Admin'};
+function role(){var r=f.querySelector('input[name=role]:checked');return r?r.value:'owner'}
+function label(){btn.textContent='Masuk sebagai '+LABEL[role()]}
+// Ingat pilihan peran terakhir di browser ini (hanya kenyamanan)
+try{var last=localStorage.getItem('ncr-login-role');if(LABEL[last])f.querySelector('input[value="'+last+'"]').checked=true}catch(x){}
+label();
+f.addEventListener('change',function(e){if(e.target.name==='role'){label();msg.textContent='';msg.className='msg'}});
+// Tombol Lihat/Sembunyikan untuk setiap kolom password
+document.querySelectorAll('.show').forEach(function(s){s.addEventListener('click',function(){var i=document.getElementById(s.getAttribute('aria-controls')),on=i.type==='password';
+  i.type=on?'text':'password';s.textContent=on?'Sembunyikan':'Lihat';s.setAttribute('aria-pressed',on?'true':'false');i.focus()})});
+f.username.focus();
+/* Ganti password mandiri */
+var cp=document.getElementById('cp'),cpMsg=document.getElementById('cp-msg'),cpGo=document.getElementById('cp-go');
+function hidePw(){document.querySelectorAll('.show').forEach(function(s){var i=document.getElementById(s.getAttribute('aria-controls'));i.type='password';s.textContent='Lihat';s.setAttribute('aria-pressed','false')})}
+function toCp(){hidePw();cp.username.value=f.username.value.trim();f.hidden=true;cp.hidden=false;cpMsg.textContent='';(cp.username.value?cp.oldPassword:cp.username).focus()}
+function toLogin(note){hidePw();cp.hidden=true;f.hidden=false;msg.textContent=note||'';msg.className=note?'msg ok':'msg';if(note){f.username.value=cp.username.value.trim();f.password.value='';f.password.focus()}else f.username.focus();cp.reset()}
+document.getElementById('to-cp').addEventListener('click',toCp);
+document.getElementById('to-login').addEventListener('click',function(){toLogin('')});
+cp.addEventListener('submit',async function(e){
+  e.preventDefault();cpMsg.textContent='';
+  var u=cp.username.value.trim(),o=cp.oldPassword.value,n=cp.newPassword.value,n2=cp.newPassword2.value;
+  var bad=!u||!o?'Isi username dan password lama.':n.length<8?'Password baru minimal 8 karakter.':n!==n2?'Password baru dan ulangi password baru tidak sama.':n===o?'Password baru harus berbeda dari password lama.':'';
+  if(bad){cpMsg.textContent=bad;return}
+  cpGo.disabled=true;cpGo.textContent='Menyimpan...';
+  try{
+    var r=await fetch('/api/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,oldPassword:o,newPassword:n,newPassword2:n2})});
+    var d=await r.json().catch(function(){return{}});
+    if(r.ok){cpGo.disabled=false;cpGo.textContent='Simpan password baru';toLogin('Password berhasil diganti. Silakan masuk dengan password baru.');return}
+    cpMsg.textContent=d.error||'Password gagal diganti. Coba lagi.';
+  }catch(x){cpMsg.textContent='Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'}
+  cpGo.disabled=false;cpGo.textContent='Simpan password baru';
+});
+f.addEventListener('submit',async function(e){
+  e.preventDefault();msg.textContent='';
+  var username=f.username.value.trim(),password=f.password.value,r0=role();
+  if(!username||!password){msg.textContent='Isi username dan password.';return}
+  btn.disabled=true;btn.textContent='Memeriksa...';
+  try{
+    var r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:username,password:password,role:r0})});
+    var d=await r.json().catch(function(){return{}});
+    if(r.ok){try{localStorage.setItem('ncr-login-role',r0)}catch(x){}location.replace('/');return}
+    msg.textContent=d.error||'Gagal masuk. Coba lagi.';f.password.value='';f.password.focus();
+  }catch(x){msg.textContent='Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'}
+  btn.disabled=false;label();
+});
+</script>
+</body>
+</html>
