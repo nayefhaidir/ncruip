@@ -14,6 +14,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"gusti/backend/internal/httpapi"
 	"gusti/backend/migrations"
@@ -32,6 +33,9 @@ func main() {
 		logger.Error("invalid DATABASE_URL", "error", err)
 		os.Exit(1)
 	}
+	// NCR migrations contain multiple SQL statements per embedded file.
+	// Simple protocol is required for reliable execution of those multi-command files.
+	poolCfg.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeSimpleProtocol
 	poolCfg.MaxConns = 20
 	poolCfg.MinConns = 2
 	poolCfg.MaxConnLifetime = time.Hour

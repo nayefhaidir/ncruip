@@ -1,18 +1,14 @@
 services:
   db:
     image: postgres:17-alpine
-    restart: unless-stopped
     environment:
-      POSTGRES_DB: gusti
-      POSTGRES_USER: gusti_app
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    ports:
-      - "127.0.0.1:${DB_PORT:-55432}:5432"
-    networks: [backend]
+      POSTGRES_DB: ncr
+      POSTGRES_USER: ncr
+      POSTGRES_PASSWORD: ${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set NCR_DB_PASSWORD or POSTGRES_PASSWORD in .env}}
+    volumes: ["ncr_postgres_data:/var/lib/postgresql/data"]
+    networks: [ncr_internal]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U gusti_app -d gusti"]
+      test: ["CMD-SHELL", "pg_isready -U ncr -d ncr"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -22,21 +18,24 @@ services:
       context: ./backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://gusti_app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/gusti?sslmode=disable
+      DATABASE_URL: postgres://ncr:${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD}}@db:5432/ncr?sslmode=disable
       LISTEN_ADDR: ":8080"
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
       ASSET_DIR: /app/punchlist-foto
     ports:
-      - "${API_PORT:-8080}:8080"
+      - "127.0.0.1:${API_PORT:-38080}:8080"
     depends_on:
       db:
         condition: service_healthy
-    networks: [backend]
+    networks: [ncr_internal]
     volumes:
       - ./assets/punchlist-foto:/app/punchlist-foto:ro
+      - ncr_app_data:/data
 
 networks:
-  backend:
+  ncr_internal:
+    name: ncr_internal
 
 volumes:
-  postgres_data:
+  ncr_postgres_data:
+  ncr_app_data:

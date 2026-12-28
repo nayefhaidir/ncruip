@@ -1,105 +1,101 @@
+name: ncr
+
 services:
   db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: gusti
-      POSTGRES_USER: gusti_app
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+      POSTGRES_DB: ncr
+      POSTGRES_USER: ncr
+      POSTGRES_PASSWORD: ${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set NCR_DB_PASSWORD or POSTGRES_PASSWORD in .env}}
     ports:
-      - target: 5432
-        published: "${DB_PORT:-55432}"
-        host_ip: 127.0.0.1
-    networks:
-      - private
+      - "127.0.0.1:${DB_PORT:-35432}:5432"
+    volumes:
+      - ncr_postgres_data:/var/lib/postgresql/data
+    networks: [ncr_internal]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U gusti_app -d gusti"]
+      test: ["CMD-SHELL", "pg_isready -U ncr -d ncr"]
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 15s
 
-  api:
+  ncr-api:
     build:
       context: ./backend
+    image: uip/ncr-api:latest
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:${API_PORT:-38080}:8080"
     environment:
-      DATABASE_URL: postgres://gusti_app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/gusti?sslmode=disable
+      DATABASE_URL: postgres://ncr:${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD}}@db:5432/ncr?sslmode=disable
       LISTEN_ADDR: ":8080"
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
       ASSET_DIR: /app/punchlist-foto
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - private
+    networks: [ncr_internal]
     volumes:
       - ./assets/punchlist-foto:/app/punchlist-foto:ro
+      - ncr_app_data:/data
     healthcheck:
       test: ["CMD", "/app/api-healthcheck"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
+      interval: 5s
+      timeout: 3s
+      retries: 20
       start_period: 10s
 
-  migrate:
-    image: ncr-api:latest
+  ncr-migrate:
+    image: uip/ncr-api:latest
+    profiles: ["migration"]
     entrypoint: ["/app/import-d1"]
     restart: "no"
     environment:
       SQLITE_SOURCE: /source/ncr-d1.sqlite
-      DATABASE_URL: postgres://gusti_app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/gusti?sslmode=disable
+      DATABASE_URL: postgres://ncr:${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD}}@db:5432/ncr?sslmode=disable
       SKIP_IF_NONEMPTY: "1"
     depends_on:
-      api:
+      ncr-api:
         condition: service_healthy
-    networks:
-      - private
+    networks: [ncr_internal]
     volumes:
       - ./data/migration-source:/source:ro
 
-  seed-admin:
-    image: ncr-api:latest
+  ncr-seed-admin:
+    image: uip/ncr-api:latest
     entrypoint: ["/app/seed-admin"]
     restart: "no"
     environment:
-      DATABASE_URL: postgres://gusti_app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/gusti?sslmode=disable
-      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:?Set ADMIN_BOOTSTRAP_USERNAME in .env}
-      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?Set ADMIN_BOOTSTRAP_PASSWORD in .env}
+      DATABASE_URL: postgres://ncr:${NCR_DB_PASSWORD:-${POSTGRES_PASSWORD}}@db:5432/ncr?sslmode=disable
+      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:-${NCR_ADMIN_USERNAME:-admin}}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-${NCR_ADMIN_PASSWORD:?Set NCR_ADMIN_PASSWORD or ADMIN_BOOTSTRAP_PASSWORD in .env}}
     depends_on:
-      migrate:
-        condition: service_completed_successfully
-    networks:
-      - private
+      ncr-api:
+        condition: service_healthy
+    networks: [ncr_internal]
 
-  web:
+  ncr-web:
     build:
       context: ./frontend
       args:
-        GO_API_URL: ${GO_API_URL:-http://api:8080}
+        GO_API_URL: http://ncr-api:8080
     restart: unless-stopped
     environment:
-      GO_API_URL: ${GO_API_URL:-http://api:8080}
+      GO_API_URL: http://ncr-api:8080
       NODE_ENV: production
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-33000}:3000"
     depends_on:
-      seed-admin:
+      ncr-seed-admin:
         condition: service_completed_successfully
-    networks:
-      - private
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/index.html').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
+    networks: [ncr_internal]
 
 networks:
-  private:
-    driver: bridge
+  ncr_internal:
+    name: ncr_internal
 
 volumes:
-  postgres_data:
+  ncr_postgres_data:
+    name: ncr_postgres_data
+  ncr_app_data:
+    name: ncr_app_data
